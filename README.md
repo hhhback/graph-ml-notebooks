@@ -4,12 +4,14 @@
 
 ## 구성
 
-| 폴더 | 내용 |
-|---|---|
-| recsys-papers/ | 추천 그래프 논문 직접 구현 — DeepWalk, GCN(DGL), Pixie, GraphSAGE, PinSAGE, LightGCN (MovieLens 기반) |
-| gnn-basics/ | PyTorch Geometric으로 작성한 GCN(Planetoid), GraphSAGE(Reddit, NeighborSampler) |
-| graph-powered-ml-workshop/ | Graph-Powered ML 워크숍 실습 — NetworkX, 그래프 속성·쿼리, ArangoDB, SPARQL, Node2Vec, Spectral GCN, DGL, PyG |
-| references/ | 공개 튜토리얼 실습 — GraphSAGE(Maxime Labonne), LightGCN 영화 추천(Stanford 학생 튜토리얼), ECAI 2020 지식 그래프 임베딩 |
+| 폴더 | 내용 | 구분 |
+|---|---|---|
+| recsys-papers/ | 추천 그래프 논문 직접 구현 — DeepWalk, GCN(DGL), Pixie, GraphSAGE, PinSAGE, LightGCN (MovieLens 기반) | 직접 구현 |
+| gnn-basics/ | PyTorch Geometric으로 작성한 GCN(Planetoid), GraphSAGE(Reddit, NeighborSampler) | 직접 구현 |
+| graph-powered-ml-workshop/ | Graph-Powered ML 워크숍 실습 — NetworkX, 그래프 속성·쿼리, ArangoDB, SPARQL, Node2Vec, Spectral GCN, DGL, PyG | 공개 워크숍 실습 |
+| references/ | 공개 튜토리얼 실습 — GraphSAGE(Maxime Labonne), LightGCN 영화 추천(Stanford 학생 튜토리얼), ECAI 2020 지식 그래프 임베딩 | 공개 튜토리얼 실습 |
+
+직접 구현 부분은 [recsys-gnn-from-scratch](https://github.com/hhhback/recsys-gnn-from-scratch)에 단독 저장소로도 정리했습니다.
 
 ## 읽는 순서
 
