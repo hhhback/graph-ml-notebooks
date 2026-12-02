@@ -1,28 +1,63 @@
-# Graph ML Notebooks
+# Graph ML & Recommendation Systems
 
-그래프 머신러닝과 그래프 기반 추천 모델을 공부하며 작성한 노트북 모음입니다. 추천 논문 구현, GNN 기초, 그래프 분석 워크숍 실습으로 나눴습니다.
+그래프 머신러닝(GNN) 및 그래프 기반 추천 알고리즘을 모듈화한 라이브러리이자 학습 실습 아카이브입니다.
+단일 노트북 형태의 실험 코드를 프로덕션 수준의 재사용 가능한 파이썬 패키지(`src/`)로 리팩토링했습니다.
 
-## 구성
+---
 
-| 폴더 | 내용 | 구분 |
+## 📦 프로젝트 구조
+
+```bash
+graph-ml-notebooks/
+├── src/                          # 모듈화된 핵심 추천 라이브러리
+│   ├── models/                   # 추천 모델 아키텍처
+│   │   ├── lightgcn.py           # LightGCN (SIGIR 2020)
+│   │   ├── graphsage.py          # GraphSAGE Mean Pooling (NeurIPS 2017)
+│   │   └── deepwalk.py           # DeepWalk Random Walker (KDD 2014)
+│   ├── data/                     # 데이터셋 및 그래프 샘플러
+│   │   ├── dataset.py            # Bipartite Graph & 정규화 인접행렬 구축
+│   │   └── sampler.py            # Uniform Negative Sampler
+│   └── utils/                    # 랭킹 평가 지표 및 헬퍼
+│       ├── metrics.py            # Recall@K, NDCG@K, HitRate@K
+│       └── helpers.py            # 시드 고정 및 디바이스 설정
+├── examples/                     # CLI 실행 파이프라인
+│   └── train_lightgcn.py         # LightGCN 엔드투엔드 학습/평가 스크립트
+├── recsys-papers/                # 추천 그래프 논문 직접 구현 노트북 (DeepWalk, GCN, Pixie, GraphSAGE, PinSAGE, LightGCN)
+├── gnn-basics/                   # PyG 기반 GCN, GraphSAGE 기초 실습
+├── graph-powered-ml-workshop/    # Graph-Powered ML 워크숍 실습
+├── references/                   # 공개 튜토리얼 실습
+└── requirements.txt              # 의존성 패키지 목록
+```
+
+---
+
+## 🚀 빠른 시작 (Quick Start)
+
+### 1. 환경 설치
+```bash
+pip install -r requirements.txt
+```
+
+### 2. LightGCN 추천 모델 학습
+```bash
+python examples/train_lightgcn.py --epochs 10 --batch_size 512 --embedding_dim 64 --lr 0.001
+```
+
+---
+
+## 📑 포함된 주요 논문 구현 및 모델
+
+| 모델명 | 주요 특징 | 원 논문 |
 |---|---|---|
-| recsys-papers/ | 추천 그래프 논문 직접 구현 — DeepWalk, GCN(DGL), Pixie, GraphSAGE, PinSAGE, LightGCN (MovieLens 기반) | 직접 구현 |
-| gnn-basics/ | PyTorch Geometric으로 작성한 GCN(Planetoid), GraphSAGE(Reddit, NeighborSampler) | 직접 구현 |
-| graph-powered-ml-workshop/ | Graph-Powered ML 워크숍 실습 — NetworkX, 그래프 속성·쿼리, ArangoDB, SPARQL, Node2Vec, Spectral GCN, DGL, PyG | 공개 워크숍 실습 |
-| references/ | 공개 튜토리얼 실습 — GraphSAGE(Maxime Labonne), LightGCN 영화 추천(Stanford 학생 튜토리얼), ECAI 2020 지식 그래프 임베딩 | 공개 튜토리얼 실습 |
+| **`LightGCN`** | 불필요한 비선형 활성화 및 피처 변환 행렬($W$)을 제거한 초경량 GCF | SIGIR 2020 |
+| **`GraphSAGE`** | 대규모 그래프를 위한 인덕티브 이웃 샘플링 및 Mean Pooling 집계 | NeurIPS 2017 |
+| **`DeepWalk`** | 2분 그래프 상의 랜덤 워크와 Skip-gram을 활용한 노드 표현 학습 | KDD 2014 |
+| **`PinSAGE`** | 핀-보드 이분 그래프 상의 Random-walk 기반 합성곱 추천 (노트북) | KDD 2018 |
 
-직접 구현 부분은 [recsys-gnn-from-scratch](https://github.com/hhhback/recsys-gnn-from-scratch)에 단독 저장소로도 정리했습니다.
+---
 
-## 읽는 순서
+## 🛠️ 실습 노트북 구성
 
-1. gnn-basics/01_Vanilla_GCN → 02_GraphSAGE: 메시지 패싱과 이웃 샘플링
-2. recsys-papers/01_DeepWalk → 07_LightGCN: 랜덤 워크 임베딩에서 그래프 협업 필터링까지
-3. graph-powered-ml-workshop/: 그래프 데이터베이스와 분석 도구
-
-이 구현을 대회에 적용한 코드는 [hhhback/dacon](https://github.com/hhhback/dacon)의 LGUPLUS/(PinSAGE)와 article-rec/(DeepWalk·GraphSAGE)에 있습니다.
-
-## 실행 조건
-
-Google Colab에서 작성했고 일부 노트북은 Google Drive 경로(`/content/drive/...`)의 데이터를 읽습니다. 데이터 파일은 포함하지 않았습니다(MovieLens ml-latest-small 등 공개 데이터셋을 받아 경로를 맞추면 됩니다). 저장된 출력은 당시 실행 기록이며 이번 정리에서 다시 실행하지 않았습니다.
-
-graph-powered-ml-workshop/과 references/는 외부 공개 자료를 따라 실습한 노트북으로, 원 저작권은 각 원작자에게 있습니다.
+1. **`gnn-basics/`**: PyTorch Geometric 기반 기초 GCN 및 Reddit NeighborSampler 실습
+2. **`recsys-papers/`**: DeepWalk부터 LightGCN까지 그래프 추천 모델 진화 과정 노트북
+3. **`graph-powered-ml-workshop/`**: NetworkX, DGL, Graph Analytics 워크숍
