@@ -1,0 +1,31 @@
+VALIDATION REPORT
+
+Source: supplied graph_ml_pinsage_actual_code.txt
+Source SHA-256: 6d71d4b4775f555b4de9cd8345f01e01ce37cb96ad9d87c7c5a06c99d1f1b900
+Module SHA-256: 7eff8073785e1f6bec1405dec57764a761b44ef7eb3a7682d135cf56c06379c5
+
+Pixie regression comparison:
+- 8 unittest methods passed; 15.033 seconds in this environment.
+- 145 paired executions matched the actual notebook code exactly.
+- Compared counts/scores/recommendation order and final Python/NumPy RNG state.
+- Default a=100/N=1000, zero/fractional budgets, overshoot, personalized and
+  unpersonalized inputs, >50 candidates, ordered/duplicate/empty queries,
+  recent-10/top-10 recommendations, and isolated-query guards covered.
+- Executed the original Cell 17 functions and the new Pixie class through AST
+  extraction, with actual NumPy/scikit-learn. No mocked Torch was used.
+- Additional final input check: float/bool query IDs rejected; np.int64 accepted.
+
+Static validation:
+- All delivered Python source files parse and compile successfully.
+- The model module contains no Colab imports, magics, shell installs or paths.
+- Independent review checked original GraphSAGE parameter names, layer creation
+  order, activations, dropout, cross-entropy, optimizer/scheduler parameters,
+  and PyG bipartite source/target sizes against official documentation.
+
+NOT EXECUTED:
+- Entire model-module import (torch and torch_geometric are not installed).
+- GraphSAGE forward/backward, gradients, or optimizer/scheduler execution.
+- Actual PyG NeighborSampler iteration or Reddit/MovieLens dataset training.
+
+No training quality, original full-model numerical equivalence, or missing
+PinSAGE importance pooling / max-margin implementation is claimed.

@@ -13,6 +13,7 @@ graph-ml-notebooks/
 │   ├── models/                   # 추천 모델 아키텍처
 │   │   ├── lightgcn.py           # LightGCN (SIGIR 2020)
 │   │   ├── graphsage.py          # GraphSAGE Mean Pooling (NeurIPS 2017)
+│   │   ├── pinsage.py           # 06_Pinsage / 04_Pixie 노트북의 mean GraphSAGE + Pixie 랜덤워크
 │   │   └── deepwalk.py           # DeepWalk Random Walker (KDD 2014)
 │   ├── data/                     # 데이터셋 및 그래프 샘플러
 │   │   ├── dataset.py            # Bipartite Graph & 정규화 인접행렬 구축
@@ -22,6 +23,9 @@ graph-ml-notebooks/
 │       └── helpers.py            # 시드 고정 및 디바이스 설정
 ├── examples/                     # CLI 실행 파이프라인
 │   └── train_lightgcn.py         # LightGCN 엔드투엔드 학습/평가 스크립트
+├── tests/
+│   └── test_pixie_parity.py      # Pixie 랜덤워크를 노트북 원본과 대조하는 회귀 테스트
+├── docs/pinsage.md               # pinsage.py 사용법과 원본 노트북과의 차이
 ├── recsys-papers/                # 추천 그래프 논문 직접 구현 노트북 (DeepWalk, GCN, Pixie, GraphSAGE, PinSAGE, LightGCN)
 ├── gnn-basics/                   # PyG 기반 GCN, GraphSAGE 기초 실습
 ├── graph-powered-ml-workshop/    # Graph-Powered ML 워크숍 실습
@@ -53,6 +57,8 @@ python examples/train_lightgcn.py --epochs 10 --batch_size 512 --embedding_dim 6
 | **`GraphSAGE`** | 대규모 그래프를 위한 인덕티브 이웃 샘플링 및 Mean Pooling 집계 | NeurIPS 2017 |
 | **`DeepWalk`** | 2분 그래프 상의 랜덤 워크와 Skip-gram을 활용한 노드 표현 학습 | KDD 2014 |
 | **`PinSAGE`** | 핀-보드 이분 그래프 상의 Random-walk 기반 합성곱 추천 (노트북) | KDD 2018 |
+
+> `src/models/pinsage.py`는 `recsys-papers/`의 실제 노트북(`06_Pinsage.ipynb`, `04_Pixie.ipynb`)을 옮긴 모듈입니다. 원본 `06_Pinsage`는 importance pooling이 아닌 **mean aggregation GraphSAGE + Cross-Entropy**이고, `04_Pixie`의 랜덤워크는 GNN과 연결되어 있지 않습니다. 따라서 이 모듈은 원본에 실제로 구현된 두 알고리즘을 보존한 것이며, 논문의 PinSAGE(importance pooling + max-margin ranking loss)와는 다릅니다. 자세한 내용은 `docs/pinsage.md`를 참고하세요.
 
 ---
 
